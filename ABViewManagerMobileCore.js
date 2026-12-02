@@ -19,6 +19,7 @@ import Import_ABMobileViewFormTextbox from "../platform/mobile/ABMobileViewFormT
 import Import_ABMobileViewLabel from "../platform/mobile/ABMobileViewLabel.js";
 import Import_ABMobileViewGrid from "../platform/mobile/ABMobileViewGrid.js";
 import Import_ABMobileViewMenu from "../platform/mobile/ABMobileViewMenu.js";
+import Import_ABMobileViewDetail from "../platform/mobile/ABMobileViewDetail.js";
 import Import_ABMobileViewList from "../platform/mobile/ABMobileViewList.js";
 import Import_ABMobileViewTimeline from "../platform/mobile/ABMobileViewTimeline.js";
 
@@ -56,6 +57,7 @@ var Views = {};
    Import_ABMobileViewLabel,
    Import_ABMobileViewGrid,
    Import_ABMobileViewMenu,
+   Import_ABMobileViewDetail,
    Import_ABMobileViewList,
    Import_ABMobileViewTimeline,
 ].forEach((v) => {
