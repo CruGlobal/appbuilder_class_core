@@ -32,6 +32,7 @@ var Views = {};
    require("../platform/mobile/ABMobileViewLabel"),
    require("../platform/mobile/ABMobileViewGrid"),
    require("../platform/mobile/ABMobileViewMenu"),
+   require("../platform/mobile/ABMobileViewDetail"),
    require("../platform/mobile/ABMobileViewList"),
    require("../platform/mobile/ABMobileViewTimeline"),
 ].forEach((v) => {
