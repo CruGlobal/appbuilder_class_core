@@ -445,6 +445,7 @@ export default class ABMobileViewCore extends ABMLClass {
                [
                   "button",
                   "label",
+                  "mobile-menu",
                   "mobile-page",
                   "tab",
                   "viewcontainer",
