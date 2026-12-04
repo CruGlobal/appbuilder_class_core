@@ -192,12 +192,25 @@ export default class ABMobileViewCore extends ABMLClass {
       }
 
       // default value for our label
-      if (this.label == "?label?") {
-         if (this.parent) {
-            this.label =
-               this.parent.label +
-               "." +
-               (this.field?.()?.columnName ?? this.defaults.key);
+      // Older saves stored the generated "<parent label>.<columnName>" label,
+      // so treat a label with that prefix like "no label" too.
+      const parentLabel = this.parent?.label;
+      const looksGenerated =
+         this.label == "?label?" ||
+         (typeof parentLabel == "string" &&
+            typeof this.label == "string" &&
+            this.label.startsWith(`${parentLabel}.`));
+      if (looksGenerated && this.parent) {
+         const field = this.field?.();
+         const generated = `${parentLabel}.${
+            field?.columnName ?? this.defaults.key
+         }`;
+         if (this.label == "?label?" || this.label == generated) {
+            // Form items show their label next to the input, so use the
+            // field's own label rather than the generated one.
+            const form = this.parentFormComponent();
+            const isFormItem = form != null && form !== this;
+            this.label = (isFormItem && field?.label) || generated;
          }
       }
 
