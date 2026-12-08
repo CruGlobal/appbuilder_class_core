@@ -17,6 +17,9 @@ import Import_ABMobileViewFormSelectMultiple from "../platform/mobile/ABMobileVi
 import Import_ABMobileViewFormSelectSingle from "../platform/mobile/ABMobileViewFormSelectSingle.js";
 import Import_ABMobileViewFormTextbox from "../platform/mobile/ABMobileViewFormTextbox.js";
 import Import_ABMobileViewLabel from "../platform/mobile/ABMobileViewLabel.js";
+import Import_ABMobileViewGrid from "../platform/mobile/ABMobileViewGrid.js";
+import Import_ABMobileViewMenu from "../platform/mobile/ABMobileViewMenu.js";
+import Import_ABMobileViewDetail from "../platform/mobile/ABMobileViewDetail.js";
 import Import_ABMobileViewList from "../platform/mobile/ABMobileViewList.js";
 import Import_ABMobileViewTimeline from "../platform/mobile/ABMobileViewTimeline.js";
 
@@ -52,6 +55,9 @@ var Views = {};
    Import_ABMobileViewFormSelectSingle,
    Import_ABMobileViewFormTextbox,
    Import_ABMobileViewLabel,
+   Import_ABMobileViewGrid,
+   Import_ABMobileViewMenu,
+   Import_ABMobileViewDetail,
    Import_ABMobileViewList,
    Import_ABMobileViewTimeline,
 ].forEach((v) => {
@@ -88,6 +94,11 @@ export default class ABViewManagerCore {
 
       if (values.key == "detailselectivity") {
          values.key = "detailconnect";
+      }
+
+      // early PWA pages saved a mobile grid as "grid"
+      if (values.key == "grid") {
+         values.key = "mobile-grid";
       }
 
       //		if ((values.key) && (Views[values.key])) {
